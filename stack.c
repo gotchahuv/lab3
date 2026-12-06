@@ -5,14 +5,14 @@
 #include <errno.h>
 #include <limits.h>
 #include <string.h>
-/// Ð´Ð¾Ð±Ð°Ð²Ð»ÐµÐ½Ð¸Ðµ ÑÐ»ÐµÐ¼ÐµÐ½Ñ‚Ð° Ð² Ð¼Ð°ÑÑÐ¸Ð²
+/// äîáàâëåíèå ýëåìåíòà â ìàññèâ
 OBJ* push(OBJ* top, int data){
     OBJ* ptr=malloc(sizeof(OBJ));
     ptr->data=data;
     ptr->next=top;
     return ptr;
 }
-/// Ð²Ñ‹Ð²Ð¾Ð´ ÑÑ‚ÐµÐºÐ°
+/// âûâîä ñòåêà
 void show(OBJ* top){
     OBJ* current=top;
     while(current!=NULL){
@@ -20,7 +20,7 @@ void show(OBJ* top){
         current=current->next;
     }
 }
-/// ÑƒÐ´Ð°Ð»ÐµÐ½Ð¸Ðµ ÑÐ»ÐµÐ¼ÐµÐ½Ñ‚Ð° Ð¸Ð· Ð¼Ð°ÑÑÐ¸Ð²Ð°
+/// óäàëåíèå ýëåìåíòà èç ìàññèâà
 OBJ* pop(OBJ* top){
     if(top==NULL){
         return top;
@@ -30,7 +30,7 @@ OBJ* pop(OBJ* top){
     free(top);
     return ptr_next;
 }
-///Ñ‡Ñ‚ÐµÐ½Ð¸Ðµ ÑÑ‚ÐµÐºÐ° 
+///÷òåíèå ñòåêà 
 OBJ *read_stack(char *line){
     OBJ *top=NULL;
     char *current=line;
@@ -57,7 +57,7 @@ OBJ *read_stack(char *line){
     }
     return top;
 }
-///ÑÐ¾Ñ€Ñ‚Ð¸Ñ€Ð¾Ð²ÐºÐ° Ð¿Ñ€ÑÐ¼Ñ‹Ð¼ Ð²ÐºÐ»ÑŽÑ‡ÐµÐ½Ð¸ÐµÐ¼
+///ñîðòèðîâêà ïðÿìûì âêëþ÷åíèåì
 OBJ *insertion_sort(OBJ *top)
 {
     OBJ *sorted=NULL;
@@ -78,7 +78,7 @@ OBJ *insertion_sort(OBJ *top)
     }
     return sorted;
 }
-///ÑÐ¾Ñ€Ñ‚Ð¸Ñ€Ð¾Ð²ÐºÐ° Ð¼ÐµÑ‚Ð¾Ð´Ð¾Ð¼ ÑÐ»Ð¸ÑÐ½Ð¸Ñ
+///ñîðòèðîâêà ìåòîäîì ñëèÿíèÿ
 OBJ *merge(OBJ *left,OBJ *right){
     OBJ a;
     OBJ *tail=&a;
@@ -118,4 +118,18 @@ OBJ *merge_sort(OBJ *top){
     right=merge_sort(right);
     return merge(left,right);
 
+}
+///ÇÀÏÈÑÜ ÎÑÎÐÒÈÐÎÂÀÍÍÎÃÎ ÑÒÅÊÀ Â ÔÀÉË
+void write_stack_to_file(FILE *file,OBJ *top){
+    OBJ *current=top;
+    char buf[32];
+    while (current!=NULL){
+        if (current->next!=NULL){
+            snprintf(buf,sizeof(buf),"%d ",current->data);
+        }else{
+            snprintf(buf,sizeof(buf),"%d\n",current->data);
+        }
+        fputs(buf,file);
+        current=current->next;
+    }
 }
