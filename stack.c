@@ -7,7 +7,7 @@
 #include <string.h>
 /// добавление элемента в массив
 OBJ* push(OBJ* top, int data){
-    OBJ* ptr=malloc(sizeof(OBJ));
+    OBJ* ptr=calloc(sizeof(OBJ),1);
     ptr->data=data;
     ptr->next=top;
     return ptr;
@@ -25,7 +25,6 @@ OBJ* pop(OBJ* top){
     if(top==NULL){
         return top;
     }
-    printf("Deleted: %d\n",top->data);
     OBJ* ptr_next=top->next;
     free(top);
     return ptr_next;
@@ -100,6 +99,7 @@ OBJ *merge(OBJ *left,OBJ *right){
     }
     return a.next;
 }
+///деление массива на две части и слияние
 OBJ *merge_sort(OBJ *top){
     if (top==NULL ||top->next==NULL){
         return top;

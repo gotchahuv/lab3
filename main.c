@@ -54,7 +54,7 @@ int read_choice(){
         clear_input();
         return -1;
     }
-    if (buf[0]>='0' && buf[0]<='3' && buf[1]=='\n'){
+    if (buf[0]>='0' && buf[0]<='4' && buf[1]=='\n'){
         return strtol(buf,NULL,10);
     }
     return -1;
@@ -85,6 +85,7 @@ int main(int argc,char *argv[]){
         printf("1-Сортировка прямым включением\n");
         printf("2-Сортировка слиянием\n");
         printf("3-Обе сортировки\n");
+        printf("4-Замер скорости сортировок на тестовых файлах\n");
         printf("0-ВЫХОД\n");
         printf("Ваш выбор: ");
         int choice=read_choice();
@@ -95,6 +96,14 @@ int main(int argc,char *argv[]){
         if (choice==0){
             printf("Выход из программы\n");
             break;
+        }
+        if (choice==4){
+            printf("Замер скорости сортировок на тестовых файлах\n");
+            int res=system("py run_benchmark.py");
+            if (res!=0){
+                printf("Ошибка при выполнении построения графика\n");
+            }
+            continue;
         }
         printf("Введите числа через пробел: ");
         char *line=read_line_dynamic();
