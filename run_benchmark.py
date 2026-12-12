@@ -1,14 +1,7 @@
 import subprocess
 import time
 import matplotlib.pyplot as plt
-files = [
-    "test_1000.txt",
-    "test_3000.txt",
-    "test_6000.txt",
-    "test_10000.txt",
-    "test_15000.txt",
-    "test_20000.txt",
-]
+files = ["test_1000.txt","test_3000.txt","test_6000.txt","test_10000.txt","test_15000.txt","test_20000.txt",]
 data=[open(name, encoding="utf-8").read() for name in files]
 sizes=[len(row.split()) for row in data]
 def measure(choice, numbers):

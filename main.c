@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <ctype.h>
 #include "stack.h"
 #include <windows.h>
 
@@ -13,7 +12,7 @@ void free_stack(OBJ **top){
 char *read_line_dynamic(){
     size_t capacity=128;
     size_t len=0;
-    char *buf=calloc(capacity,sizeof(char));
+    char *buf=(char*) calloc(capacity,sizeof(char));
     if (buf==NULL){
         return NULL;
     }
@@ -23,7 +22,7 @@ char *read_line_dynamic(){
                 return buf;
             }
             size_t new_capacity=capacity*2;
-            char *new_buf=realloc(buf,new_capacity);
+            char *new_buf=(char*) realloc(buf,new_capacity);
             if (new_buf==NULL){
                 free(buf);
                 return NULL;
