@@ -4,26 +4,28 @@
 #include "stack.h"
 #include <windows.h>
 
-
-void clear_input(){
+void clear_input()
+{
     char trash[128];
-    while (fgets(trash,sizeof(trash),stdin)!=NULL){
-        if (strchr(trash,'\n')!=NULL){
+    while (fgets(trash, sizeof(trash), stdin) != NULL) {
+        if (strchr(trash, '\n') != NULL) {
             break;
         }
     }
 }
-int read_choice(){
+
+int read_choice()
+{
     char buf[64];
-    if (fgets(buf,sizeof(buf),stdin)==NULL){
+    if (fgets(buf, sizeof(buf), stdin) == NULL) {
         return 0;
     }
-    if (strchr(buf,'\n')==NULL){
+    if (strchr(buf, '\n') == NULL) {
         clear_input();
         return -1;
     }
-    if (buf[0]>='0' && buf[0]<='4' && buf[1]=='\n'){
-        return strtol(buf,NULL,10);
+    if (buf[0] >= '0' && buf[0] <= '4' && buf[1] == '\n') {
+        return strtol(buf, NULL, 10);
     }
     return -1;
 }
@@ -33,16 +35,17 @@ int main(int argc, char *argv[])
     FILE *file;
     SetConsoleOutputCP(1251);
     SetConsoleCP(1251);
-    int open_result_file=0;
+    int open_result_file = 0;
+
     for (int i = 1; i < argc; i++) {
-        if (strcmp(argv[i], "--file") == 0 && i+1<argc && strcmp(argv[i+1], "result.txt") == 0) {
+        if (strcmp(argv[i], "--file") == 0 && i + 1 < argc && strcmp(argv[i + 1], "result.txt") == 0) {
             open_result_file = 1;
             break;
         }
     }
-    if (argc>1 && !open_result_file){
+    if (argc > 1 && !open_result_file) {
         printf("Ошибка аргументов: после --file должен быть указан result.txt\n");
-    return 1;
+        return 1;
     }
     if (open_result_file) {
         file = fopen("result.txt", "r");
@@ -61,6 +64,7 @@ int main(int argc, char *argv[])
         }
         fclose(file);
     }
+
     while (1) {
         printf("Выберите действие:\n");
         printf("1-сортировка прямым включением\n");
@@ -100,7 +104,8 @@ int main(int argc, char *argv[])
         file = fopen("result.txt", "w");
         if (file == NULL) {
             printf("Ошибка открытия файла\n");
-            stack_free(&top);
+            while (stack_pop(&top, NULL)) {
+            }
             continue;
         }
 
@@ -108,20 +113,21 @@ int main(int argc, char *argv[])
         write_stack_to_file(file, top);
 
         if (choice == 1) {
-            top = insertion_sort(top);
+            insertion_sort(&top);
             fputs("Отсортированная последовательность методом прямого включения\n", file);
             write_stack_to_file(file, top);
             printf("Отсортированная последовательность методом прямого включения\n");
             show(top);
         } else if (choice == 2) {
-            top = merge_sort(top);
+            merge_sort(&top);
             fputs("Отсортированная последовательность методом слияния\n", file);
             write_stack_to_file(file, top);
             printf("Отсортированная последовательность методом слияния\n");
             show(top);
         }
 
-        stack_free(&top);
+        while (stack_pop(&top, NULL)) {
+        }
         fclose(file);
     }
 
