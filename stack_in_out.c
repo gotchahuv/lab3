@@ -5,9 +5,10 @@
 #include <errno.h>
 #include <limits.h>
 #include <string.h>
+
+
 /// чтение стека из потока
-OBJ *stack_from_stream(FILE *stream)
-{
+OBJ *stack_from_stream(FILE *stream){
     char line[1024];
     char *current;
     char *end;
@@ -17,7 +18,7 @@ OBJ *stack_from_stream(FILE *stream)
     if (fgets(line, sizeof(line), stream) == NULL) {
         return NULL;
     }
-    /* Если строка не поместилась, пропускаем её остаток */
+    ///Если строка не поместилась, пропускаем её остаток
     if (strchr(line, '\n') == NULL && !feof(stream)) {
         int ch = fgetc(stream);
         if (ch != EOF) {
@@ -27,7 +28,6 @@ OBJ *stack_from_stream(FILE *stream)
             return NULL;
         }
     }
-
     current = line;
     while (1) {
         while (isspace((unsigned char)*current)) {
@@ -53,7 +53,6 @@ OBJ *stack_from_stream(FILE *stream)
     }
     return top;
 }
-
 /// вывод стека
 void show(OBJ *top)
 {
@@ -63,7 +62,6 @@ void show(OBJ *top)
         current = current->next;
     }
 }
-
 /// запись стека в файл
 void write_stack_to_file(FILE *file, OBJ *top)
 {
