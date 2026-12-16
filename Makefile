@@ -1,3 +1,5 @@
+.PHONY: all run clean
+
 all: lab3.exe
 
 lab3.exe: main.o stack.o
@@ -14,5 +16,3 @@ run: lab3.exe
 
 clean:
 	del /Q main.o stack.o lab3.exe
-
-.PHONY: all run clean

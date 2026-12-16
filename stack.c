@@ -5,131 +5,178 @@
 #include <errno.h>
 #include <limits.h>
 #include <string.h>
-/// ‰Ó·‡‚ÎÂÌËÂ ˝ÎÂÏÂÌÚ‡ ‚ Ï‡ÒÒË‚
-OBJ* push(OBJ* top, int data){
-    OBJ* ptr=calloc(sizeof(OBJ),1);
-    ptr->data=data;
-    ptr->next=top;
-    return ptr;
+/// –¥–æ–±–∞–≤–ª–µ–Ω–∏–µ —ç–ª–µ–º–µ–Ω—Ç–∞ –≤ –º–∞—Å—Å–∏–≤
+OBJ *stack_node_create(int value)
+{
+    OBJ *new_node = malloc(sizeof(OBJ));
+    if (new_node == NULL) {
+        return NULL;
+    }
+    new_node->data = value;
+    new_node->next = NULL;
+    return new_node;
 }
-/// ‚˚‚Ó‰ ÒÚÂÍ‡
-void show(OBJ* top){
-    OBJ* current=top;
-    while(current!=NULL){
-        printf("%d\n",current->data);
-        current=current->next;
+int stack_push(OBJ **top, int value)
+{
+    OBJ *node = stack_node_create(value);
+    if (node == NULL) {
+        return 0;
+    }
+    node->next = *top;
+    *top = node;
+    return 1;
+}
+void stack_free(OBJ **top)
+{
+    while (*top != NULL) {
+        OBJ *temp = *top;
+        *top = (*top)->next;
+        free(temp);
     }
 }
-/// Û‰‡ÎÂÌËÂ ˝ÎÂÏÂÌÚ‡ ËÁ Ï‡ÒÒË‚‡
-OBJ* pop(OBJ* top){
-    if(top==NULL){
-        return top;
-    }
-    OBJ* ptr_next=top->next;
-    free(top);
-    return ptr_next;
-}
-///˜ÚÂÌËÂ ÒÚÂÍ‡ 
-OBJ *read_stack(char *line){
-    OBJ *top=NULL;
-    char *current=line;
+OBJ *stack_from_stream(FILE *stream)
+{
+    char line[1024];
+    char *current;
     char *end;
     long number;
-    while(*current!='\0'){
-        while (isspace(*current)){
-            current++;
-        }
-        if (*current=='\0'){
-            break;
-        }
-        errno=0;
-        number=strtol(current,&end,10);
-        if (end == current || errno == ERANGE ||
-            number<INT_MIN||number>INT_MAX) {
-            while (top != NULL) {
-                top = pop(top);
+    OBJ *top = NULL;
+    if (fgets(line, sizeof(line), stream) == NULL) {
+        return NULL;
+    }
+    /* –ï—Å–ª–∏ —Å—Ç—Ä–æ–∫–∞ –Ω–µ –ø–æ–º–µ—Å—Ç–∏–ª–∞—Å—å, –ø—Ä–æ–ø—É—Å–∫–∞–µ–º –µ—ë –æ—Å—Ç–∞—Ç–æ–∫ */
+    if (strchr(line, '\n') == NULL && !feof(stream)) {
+        int ch = fgetc(stream);
+        if (ch != EOF) {
+            while (ch != '\n' && ch != EOF) {
+                ch = fgetc(stream);
             }
             return NULL;
         }
-        top = push(top, (int)number);
+    }
+    current = line;
+    while (1) {
+        while (isspace((unsigned char)*current)) {
+            current++;
+        }
+        if (*current == '\0') {
+            break;
+        }
+        errno = 0;
+        number = strtol(current, &end, 10);
+        if (end == current || errno == ERANGE ||
+            number < INT_MIN || number > INT_MAX) {
+            stack_free(&top);
+            return NULL;
+        }
+        if (!stack_push(&top, (int)number)) {
+            stack_free(&top);
+            return NULL;
+        }
         current = end;
     }
     return top;
 }
-///ÒÓÚËÓ‚Í‡ ÔˇÏ˚Ï ‚ÍÎ˛˜ÂÌËÂÏ
+/// –≤—ã–≤–æ–¥ —Å—Ç–µ–∫–∞ no
+void show(OBJ *top)
+{
+    OBJ *current = top;
+    while (current != NULL) {
+        printf("%d\n", current->data);
+        current = current->next;
+    }
+}
+
+/// —É–¥–∞–ª–µ–Ω–∏–µ –≤–µ—Ä—Ö–Ω–µ–≥–æ —ç–ª–µ–º–µ–Ω—Ç–∞ —Å—Ç–µ–∫–∞
+OBJ *pop(OBJ *top)
+{
+    if (top == NULL) {
+        return top;
+    }
+    OBJ *ptr_next = top->next;
+    free(top);
+    return ptr_next;
+}
+
+/// —Å–æ—Ä—Ç–∏—Ä–æ–≤–∫–∞ –ø—Ä—è–º—ã–º –≤–∫–ª—é—á–µ–Ω–∏–µ–º
 OBJ *insertion_sort(OBJ *top)
 {
-    OBJ *sorted=NULL;
+    OBJ *sorted = NULL;
     OBJ *current;
     int temp;
-    while (top!=NULL) {
-        current=top;
-        top=top->next;
-        current->next=sorted;
-        sorted=current;
-        while (current->next!=NULL &&
-            current->data>current->next->data) {
-            temp=current->data;
-            current->data=current->next->data;
-            current->next->data=temp;
-            current=current->next;
+    while (top != NULL) {
+        current = top;
+        top = top->next;
+        current->next = sorted;
+        sorted = current;
+        while (current->next != NULL &&
+               current->data > current->next->data) {
+            temp = current->data;
+            current->data = current->next->data;
+            current->next->data = temp;
+            current = current->next;
         }
     }
     return sorted;
 }
-///ÒÓÚËÓ‚Í‡ ÏÂÚÓ‰ÓÏ ÒÎËˇÌËˇ
-OBJ *merge(OBJ *left,OBJ *right){
+
+/// —Å–ª–∏—è–Ω–∏–µ –¥–≤—É—Ö –æ—Ç—Å–æ—Ä—Ç–∏—Ä–æ–≤–∞–Ω–Ω—ã—Ö —á–∞—Å—Ç–µ–π
+OBJ *merge(OBJ *left, OBJ *right)
+{
     OBJ a;
-    OBJ *tail=&a;
-    tail->next=NULL;
-    while (left!=NULL && right!=NULL){
-        if (left->data<=right->data){
-            tail->next=left;
-            left=left->next;
-    }else{
-        tail->next=right;
-        right=right->next;
+    OBJ *tail = &a;
+    tail->next = NULL;
+    while (left != NULL && right != NULL) {
+        if (left->data <= right->data) {
+            tail->next = left;
+            left = left->next;
+        } else {
+            tail->next = right;
+            right = right->next;
+        }
+        tail = tail->next;
     }
-    tail=tail->next;
-}
-    if (left!=NULL){
-        tail->next=left;
-    }else{
-        tail->next=right;
+    if (left != NULL) {
+        tail->next = left;
+    } else {
+        tail->next = right;
     }
     return a.next;
 }
-///‰ÂÎÂÌËÂ Ï‡ÒÒË‚‡ Ì‡ ‰‚Â ˜‡ÒÚË Ë ÒÎËˇÌËÂ
-OBJ *merge_sort(OBJ *top){
-    if (top==NULL ||top->next==NULL){
+
+/// –¥–µ–ª–µ–Ω–∏–µ —Å—Ç–µ–∫–∞ –Ω–∞ –¥–≤–µ —á–∞—Å—Ç–∏ –∏ —Å–ª–∏—è–Ω–∏–µ
+OBJ *merge_sort(OBJ *top)
+{
+    if (top == NULL || top->next == NULL) {
         return top;
     }
-    OBJ *slow=top;
-    OBJ *fast=top->next;
+    OBJ *slow = top;
+    OBJ *fast = top->next;
     OBJ *right;
     OBJ *left;
-    while (fast!=NULL && fast->next!=NULL){
-        slow=slow->next;
-        fast=fast->next->next;
+    while (fast != NULL && fast->next != NULL) {
+        slow = slow->next;
+        fast = fast->next->next;
     }
-    right=slow->next;
-    slow->next=NULL;
-    left=merge_sort(top);
-    right=merge_sort(right);
-    return merge(left,right);
-
+    right = slow->next;
+    slow->next = NULL;
+    left = merge_sort(top);
+    right = merge_sort(right);
+    return merge(left, right);
 }
-///«¿œ»—‹ Œ—Œ–“»–Œ¬¿ÕÕŒ√Œ —“≈ ¿ ¬ ‘¿…À
-void write_stack_to_file(FILE *file,OBJ *top){
-    OBJ *current=top;
+
+/// –∑–∞–ø–∏—Å—å –æ—Ç—Å–æ—Ä—Ç–∏—Ä–æ–≤–∞–Ω–Ω–æ–≥–æ —Å—Ç–µ–∫–∞ –≤ —Ñ–∞–π–ª
+void write_stack_to_file(FILE *file, OBJ *top)
+{
+    OBJ *current = top;
     char buf[32];
-    while (current!=NULL){
-        if (current->next!=NULL){
-            snprintf(buf,sizeof(buf),"%d ",current->data);
-        }else{
-            snprintf(buf,sizeof(buf),"%d\n",current->data);
+    while (current != NULL) {
+        if (current->next != NULL) {
+            snprintf(buf, sizeof(buf), "%d ", current->data);
+        } else {
+            snprintf(buf, sizeof(buf), "%d\n", current->data);
         }
-        fputs(buf,file);
-        current=current->next;
+        fputs(buf, file);
+        current = current->next;
     }
 }
