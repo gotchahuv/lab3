@@ -1,11 +1,11 @@
 #include "stack.h"
+/// сортировка прямого включения
 void insertion_sort(OBJ **top)
 {
     OBJ *sorted = NULL;
     int current, val;
     while (stack_pop(top, &current)){
         int moved=0;
-        /* Временно перекладываем в исходный стек элементы, которые меньше current */
         while (stack_pop(&sorted, &val)){
             if (val<current){
                 stack_push(top,val);
@@ -16,7 +16,6 @@ void insertion_sort(OBJ **top)
             }
         }
         stack_push(&sorted,current);
-        /* Возвращаем временно переложенные элементы обратно в sorted */
         while (moved>0){
             stack_pop(top,&val);
             stack_push(&sorted,val);
@@ -24,17 +23,13 @@ void insertion_sort(OBJ **top)
         }
     }
     *top=sorted;
-}
-
-/// слияние двух отсортированных стеков (только через push и pop)
+} 
 void merge(OBJ **result, OBJ **left, OBJ **right)
 {
     OBJ *temp=NULL;
     int l_val,r_val;
     int has_l=stack_pop(left, &l_val);
     int has_r=stack_pop(right, &r_val);
-
-    /* Собираем элементы в temp (на вершине окажется наибольший элемент) */
     while (has_l && has_r) {
         if (l_val<=r_val) {
             stack_push(&temp,l_val);
@@ -52,13 +47,11 @@ void merge(OBJ **result, OBJ **left, OBJ **right)
         stack_push(&temp, r_val);
         has_r=stack_pop(right, &r_val);
     }
-
-    /* Перекладываем из temp в result, чтобы наименьший элемент оказался на вершине */
     while (stack_pop(&temp,&l_val)){
         stack_push(result, l_val);
     }
 }
-/// сортировка слиянием (только через push и pop)
+/// cортировка стека слиянием
 void merge_sort(OBJ **top)
 {
     OBJ *temp=NULL;
