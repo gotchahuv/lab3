@@ -6,8 +6,7 @@
 #include <limits.h>
 #include <string.h>
 
-
-/// чтение стека из потока
+/// чтение стека из потокаа
 OBJ *stack_from_stream(FILE *stream){
     char line[1024];
     char *current;
@@ -29,7 +28,7 @@ OBJ *stack_from_stream(FILE *stream){
         }
     }
 
-    
+
     current = line;
     while (1) {
         while (isspace((unsigned char)*current)) {
