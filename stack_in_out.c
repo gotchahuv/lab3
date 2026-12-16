@@ -28,6 +28,8 @@ OBJ *stack_from_stream(FILE *stream){
             return NULL;
         }
     }
+
+    
     current = line;
     while (1) {
         while (isspace((unsigned char)*current)) {
