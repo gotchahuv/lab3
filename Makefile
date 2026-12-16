@@ -18,4 +18,4 @@ run: lab3.exe
 	.\lab3.exe
 
 clean:
-	del /Q main.o stack.o lab3.exe
+	del /Q main.o stack.o sort.o stack_in_out_o lab3.exe
