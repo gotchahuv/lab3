@@ -3,8 +3,7 @@
 #include "stack.h"
 
 /// создание узла стека
-OBJ *stack_node_create(int value)
-{
+OBJ *stack_node_create(int value){
     OBJ *new_node = malloc(sizeof(OBJ));
     if (new_node == NULL) {
         return NULL;
@@ -14,8 +13,7 @@ OBJ *stack_node_create(int value)
     return new_node;
 }
 /// добавление элемента на вершину стека
-int stack_push(OBJ **top, int value)
-{
+int stack_push(OBJ **top, int value){
     OBJ *node = stack_node_create(value);
     if (node == NULL) {
         return 0;
@@ -25,8 +23,7 @@ int stack_push(OBJ **top, int value)
     return 1;
 }
 /// извлечение значения верхнего элемента стека
-int stack_pop(OBJ **top, int *value)
-{
+int stack_pop(OBJ **top, int *value){
     if (top == NULL || *top == NULL) {
         return 0;
     }

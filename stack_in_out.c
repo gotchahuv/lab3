@@ -13,7 +13,6 @@ OBJ *stack_from_stream(FILE *stream){
     char *end;
     long number;
     OBJ *top = NULL;
-
     if (fgets(line, sizeof(line), stream) == NULL) {
         return NULL;
     }
@@ -27,8 +26,6 @@ OBJ *stack_from_stream(FILE *stream){
             return NULL;
         }
     }
-
-
     current = line;
     while (1) {
         while (isspace((unsigned char)*current)) {
@@ -55,8 +52,7 @@ OBJ *stack_from_stream(FILE *stream){
     return top;
 }
 /// вывод стека
-void show(OBJ *top)
-{
+void show(OBJ *top){
     OBJ *current = top;
     while (current != NULL) {
         printf("%d\n", current->data);
@@ -64,10 +60,9 @@ void show(OBJ *top)
     }
 }
 /// запись стека в файл
-void write_stack_to_file(FILE *file, OBJ *top)
-{
+void write_stack_to_file(FILE *file, OBJ *top){
     OBJ *current = top;
-    char buf[32];
+    char buf[13];///2147483648(intmax/intmin)+/n+/0==13
     while (current != NULL) {
         if (current->next != NULL) {
             snprintf(buf, sizeof(buf), "%d ", current->data);

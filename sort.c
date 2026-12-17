@@ -1,7 +1,6 @@
 #include "stack.h"
 /// сортировка прямого включения
-void insertion_sort(OBJ **top)
-{
+void insertion_sort(OBJ **top){
     OBJ *sorted = NULL;
     int current, val;
     while (stack_pop(top, &current)){
@@ -24,8 +23,7 @@ void insertion_sort(OBJ **top)
     }
     *top=sorted;
 } 
-void merge(OBJ **result, OBJ **left, OBJ **right)
-{
+void merge(OBJ **result, OBJ **left, OBJ **right){
     OBJ *temp=NULL;
     int l_val,r_val;
     int has_l=stack_pop(left, &l_val);
@@ -52,8 +50,7 @@ void merge(OBJ **result, OBJ **left, OBJ **right)
     }
 }
 /// cортировка стека слиянием
-void merge_sort(OBJ **top)
-{
+void merge_sort(OBJ **top){
     OBJ *temp=NULL;
     int val;
     int count=0;

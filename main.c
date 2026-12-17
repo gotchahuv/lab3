@@ -4,8 +4,7 @@
 #include "stack.h"
 #include <windows.h>
 
-void clear_input()
-{
+void clear_input(){
     char trash[128];
     while (fgets(trash, sizeof(trash), stdin) != NULL) {
         if (strchr(trash, '\n') != NULL) {
@@ -13,9 +12,7 @@ void clear_input()
         }
     }
 }
-
-int read_choice()
-{
+int read_choice(){
     char buf[64];
     if (fgets(buf, sizeof(buf), stdin) == NULL) {
         return 0;
@@ -30,13 +27,11 @@ int read_choice()
     return -1;
 }
 
-int main(int argc, char *argv[])
-{
+int main(int argc, char *argv[]){
     FILE *file;
     SetConsoleOutputCP(1251);
     SetConsoleCP(1251);
     int open_result_file = 0;
-
     for (int i = 1; i < argc; i++) {
         if (strcmp(argv[i], "--file") == 0 && i + 1 < argc && strcmp(argv[i + 1], "result.txt") == 0) {
             open_result_file = 1;
@@ -72,7 +67,6 @@ int main(int argc, char *argv[])
         printf("3-график сравнения сортировок по времени работы\n");
         printf("0-выход\n");
         printf("Ваш выбор: ");
-
         int choice = read_choice();
         if (choice == -1) {
             printf("Ошибка ввода\n");
@@ -90,7 +84,6 @@ int main(int argc, char *argv[])
             }
             continue;
         }
-
         printf("Введите числа через пробел: ");
         OBJ *top = stack_from_stream(stdin);
         if (top == NULL) {
@@ -100,7 +93,6 @@ int main(int argc, char *argv[])
             printf("Ошибка ввода\n");
             continue;
         }
-
         file = fopen("result.txt", "w");
         if (file == NULL) {
             printf("Ошибка открытия файла\n");
@@ -108,10 +100,8 @@ int main(int argc, char *argv[])
             }
             continue;
         }
-
         fputs("Неотсортированная последовательность\n", file);
         write_stack_to_file(file, top);
-
         if (choice == 1) {
             insertion_sort(&top);
             fputs("Отсортированная последовательность методом прямого включения\n", file);
@@ -125,7 +115,6 @@ int main(int argc, char *argv[])
             printf("Отсортированная последовательность методом слияния\n");
             show(top);
         }
-
         while (stack_pop(&top, NULL)) {
         }
         fclose(file);
