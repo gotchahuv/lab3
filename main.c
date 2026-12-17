@@ -24,7 +24,7 @@ int read_choice()
         clear_input();
         return -1;
     }
-    if (buf[0] >= '0' && buf[0] <= '4' && buf[1] == '\n') {
+    if (buf[0] >= '0' && buf[0] <= '3' && buf[1] == '\n') {
         return strtol(buf, NULL, 10);
     }
     return -1;
