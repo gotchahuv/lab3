@@ -3,8 +3,7 @@
 #include <string.h>
 #include <windows.h>
 #include "stack.h"
-#include "insertion_sort.h"
-#include "merge_sort.h"
+#include "sort.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <ctype.h>
