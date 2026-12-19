@@ -1,8 +1,11 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "stack.h"
 #include <windows.h>
+#include "stack.h"
+#include "stack_in_out.h"
+#include "insertion_sort.h"
+#include "merge_sort.h"
 
 void clear_input(){
     char trash[128];
@@ -58,6 +61,7 @@ int main(int argc, char *argv[]){
             return 1;
         }
         fclose(file);
+        return 0;
     }
 
     while (1) {
@@ -96,26 +100,26 @@ int main(int argc, char *argv[]){
         file = fopen("result.txt", "w");
         if (file == NULL) {
             printf("Ошибка открытия файла\n");
-            while (stack_pop(&top, NULL)) {
+            while (stack_pop(&top, NULL)==0) {
             }
             continue;
         }
         fputs("Неотсортированная последовательность\n", file);
-        write_stack_to_file(file, top);
+        write_stack_to_file(file, &top);
         if (choice == 1) {
             insertion_sort(&top);
             fputs("Отсортированная последовательность методом прямого включения\n", file);
-            write_stack_to_file(file, top);
+            write_stack_to_file(file, &top);
             printf("Отсортированная последовательность методом прямого включения\n");
-            show(top);
+            stack_to_show(&top);
         } else if (choice == 2) {
             merge_sort(&top);
             fputs("Отсортированная последовательность методом слияния\n", file);
-            write_stack_to_file(file, top);
+            write_stack_to_file(file, &top);
             printf("Отсортированная последовательность методом слияния\n");
-            show(top);
+            stack_to_show(&top);
         }
-        while (stack_pop(&top, NULL)) {
+        while (stack_pop(&top, NULL)==0) {
         }
         fclose(file);
     }
