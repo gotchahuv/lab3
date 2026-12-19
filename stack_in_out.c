@@ -102,54 +102,6 @@ OBJ *stack_from_stream(FILE *stream)
     }
     return top;
 }
-/// вывод стека
-void stack_to_show(OBJ **top){
-    OBJ *temp=NULL;
-    int value;
-    int written;
-    size_t length=1;
-    size_t position=0;
-    char *result;
-    while (stack_pop(top,&value)==0){
-        written=snprintf(NULL,0,"%d\n",value);
-        if (written<0){
-            while (stack_pop(top,&value)==0){}
-            while (stack_pop(&temp,&value)==0){}
-            return;
-        }
-        length+=(size_t)written;
-        if (stack_push(&temp,value)!=0){
-            while (stack_pop(top,&value)==0){}
-            while (stack_pop(&temp,&value)==0){}
-            return;
-        }
-    }
-    while(stack_pop(&temp,&value)==0){
-        if (stack_push(top,value)!=0){
-            while (stack_pop(top,&value)==0){}
-            while (stack_pop(&temp,&value)==0){}
-            printf("Ошибка выделения памяти\n");
-            return;
-        }
-    }
-    result=(char *)malloc(length* sizeof(char));
-    if (result==NULL){
-        while (stack_pop(&temp, &value)==0) {}
-        return;
-    }
-    while (stack_pop(top, &value)==0) {
-        written = snprintf(result + position, length - position, "%d\n", value);
-        if (written < 0) {
-            while (stack_pop(top, &value)==0) {}
-            free(result);
-            printf("Ошибка форматирования стека\n");
-            return;
-        }
-        position += (size_t)written;
-    }
-    fputs(result, stdout);
-    free(result);
-}
 /// запись стека в файл
 void write_stack_to_file(FILE *file, OBJ **top) {
     if (file==NULL || top==NULL){
